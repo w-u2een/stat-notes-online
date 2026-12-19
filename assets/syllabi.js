@@ -252,6 +252,7 @@ function createSyllabusReviewStore(storage, key) {
       template.innerHTML = data.shell;
       panel = template.content.querySelector(".syllabus-course");
       unitElements = new Map([...panel.querySelectorAll(".syllabus-unit")].map(unit => [unit.id, unit]));
+      unitElements.forEach(unit => { unit.open = false; });
       container.replaceChildren(panel);
       container.setAttribute("aria-busy", "false");
       setControls(true);
